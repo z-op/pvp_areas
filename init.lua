@@ -76,7 +76,7 @@ minetest.register_chatcommand("pvp_areas", {
 	params = "<pos1> <pos2> <set> <remove>",
 	privs = "pvp_areas_admin",
 	func = function(name, param)
-		local pos = vector.round(minetest.get_player_by_name(name):getpos())
+		local pos = vector.round(minetest.get_player_by_name(name):get_pos())
 		if param == "pos1" then
 			if not pvp_areas_players[name] then
 				pvp_areas_players[name] = {pos1 = pos}
@@ -163,7 +163,7 @@ minetest.register_on_punchplayer(function(player, hitter, time_from_last_punch, 
 	]]--
 	
 	local playername = player:get_player_name() 
-	for k, v in pairs(pvp_areas_store:get_areas_for_pos(player:getpos())) do
+	for k, v in pairs(pvp_areas_store:get_areas_for_pos(player:get_pos())) do
 		if k then
 			--minetest.chat_send_player(playername, "in loop - safemode"..savemodeToString.." isPlayer "..IsPlayerToString)
 			return AREA_ACTIVATE --KILL_NO
